@@ -1,0 +1,10 @@
+Featuring uses FFmpeg and ffprobe 9.1 as standalone executables.
+The disk image includes the unmodified source and LGPL 2.1 text.
+Source https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+
+Build on Apple Silicon with Xcode Command Line Tools
+
+  tar -xf ffmpeg-9.1.tar.xz
+  cd ffmpeg-9.1
+  ./configure --disable-doc --disable-ffplay --disable-autodetect --disable-debug --disable-x86asm
+  make -j8 ffmpeg ffprobe
