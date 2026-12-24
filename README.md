@@ -18,6 +18,16 @@ Featuring converts a dry vocal with an RVC voice model on your Mac. Switch betwe
 2. Click **Set Up Engine** if prompted. The first setup downloads Python dependencies and inference assets.
 3. Bring a dry vocal recording and a trusted RVC inference model. You can work locally once setup is complete.
 
+## Pluto voice model
+
+[Download Pluto.zip](https://github.com/amalary/Featuring/releases/download/pluto-v1/Pluto.zip) from the [Pluto model release](https://github.com/amalary/Featuring/releases/tag/pluto-v1). The model and index are separate from the application source.
+
+1. Extract the ZIP and drop `Pluto.pth` and `Pluto.index` onto the console together.
+2. Click **Save Voice** to add **Pluto** to your local library.
+3. Choose your own dry WAV and follow the steps below.
+
+Use only with permission from the relevant rights holders. The [release notes](https://github.com/amalary/Featuring/releases/tag/pluto-v1) include the download checksum.
+
 ## First take
 
 1. **Load your source.** Drop a dry WAV and a trusted inference `.pth` onto the console. Add the matching `.index` if available. **Save Voice** stores the model and index together for later sessions.
