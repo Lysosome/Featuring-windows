@@ -4,6 +4,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -12,7 +13,8 @@ from scipy import ndimage, signal
 import soundfile as sf
 import soxr
 
-FFMPEG = Path(__file__).resolve().parent / "bin/ffmpeg"
+FFMPEG = Path(__file__).resolve().parent / "bin" / (
+    "ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
 
 
 def progress(text):
@@ -34,8 +36,8 @@ def rms(x):
 def loudness(path):
     result = subprocess.run([str(FFMPEG), "-nostdin", "-hide_banner", "-nostats",
                              "-i", str(path), "-af", "ebur128=framelog=verbose",
-                             "-f", "null", "-"], stderr=subprocess.PIPE, text=True,
-                            errors="replace", check=True)
+                             "-f", "null", "-"], stderr=subprocess.PIPE,
+                            encoding="utf-8", errors="replace", check=True)
     values = re.findall(r"I:\s*(-?\d+(?:\.\d+)?) LUFS", result.stderr)
     if not values:
         raise ValueError("Cannot measure loudness. Try Peak or RMS.")
@@ -166,6 +168,16 @@ def split_render(x, model_sr, infer, extra):
     return y
 
 
+def open_index_in_python(faiss):
+    """FAISS cannot open paths with accented characters on Windows, so hand it the data."""
+    read = faiss.read_index
+
+    def read_index(path):
+        with open(path, "rb") as handle:
+            return read(faiss.PyCallbackIOReader(handle.read))
+    faiss.read_index = read_index
+
+
 def synthesize(audio, model, index, pitch, blend, extra):
     sys.path.insert(0, os.getcwd())
     import torch
@@ -181,6 +193,8 @@ def synthesize(audio, model, index, pitch, blend, extra):
         voice.load_hubert("contentvec")
         if index and blend:
             import faiss
+            if sys.platform == "win32":
+                open_index_in_python(faiss)
             idx = faiss.read_index(str(index))
             if idx.d != (256 if voice.version == "v1" else 768) or idx.ntotal < 8:
                 raise ValueError("Index does not fit this voice. Clear it or use its matching index.")
@@ -214,7 +228,10 @@ def render(source, model, index, pitch, path, quality, mode, blend):
     progress("Loading voice and RMVPE…")
     if model.suffix != ".pth":
         link = path.with_name("voice.pth")
-        link.symlink_to(model)
+        try:
+            link.symlink_to(model)
+        except OSError:  # Windows needs Developer Mode or admin rights for symlinks.
+            shutil.copyfile(model, link)
         model = link
     wet, model_sr = synthesize(audio, model, index, pitch, blend, extra)
     wet = resample(wet, model_sr, sr, extra)[:len(dry)]
