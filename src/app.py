@@ -485,7 +485,7 @@ class Studio:
 
 def main():
     SUPPORT.mkdir(parents=True, exist_ok=True)
-    if sys.stdout is None:  # pythonw.exe has no console.
+    if Path(sys.executable).name.lower() == "pythonw.exe":  # No console to print to.
         sys.stdout = sys.stderr = (SUPPORT / "app.log").open("w", encoding="utf-8", buffering=1)
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Featuring.Windows")
     Studio(pending=sys.argv[1:]).open()
