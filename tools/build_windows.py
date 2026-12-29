@@ -131,6 +131,8 @@ def main():
             shutil.copyfile(SRC / name, resources / name)
         icon = ROOT / "assets/Featuring.ico"
         shutil.copyfile(icon, resources / icon.name)
+        guide = ROOT / "docs/Read Me - Start Here.txt"
+        shutil.copyfile(guide, staged / guide.name)
         (resources / "studio.html").write_text(page(), encoding="utf-8")
         subprocess.run([CSC, "-nologo", "-target:winexe", "-platform:x64", "-optimize",
                         f"-win32icon:{icon}", f"-out:{staged / 'Featuring.exe'}",

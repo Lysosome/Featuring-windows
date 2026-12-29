@@ -1,0 +1,57 @@
+FEATURING 1.2 — MAC FRIENDS BUILD
+
+Requires an Apple Silicon Mac and macOS 14 or later.
+First-time engine setup needs internet access and about 3 GB of free space.
+
+INSTALL AND OPEN
+
+1. Open the disk image and drag Featuring into Applications.
+2. In Applications, double-click Featuring.
+3. If macOS says “Apple cannot check it for malicious software” or
+   “the developer cannot be verified,” dismiss the alert. If you trust
+   the copy you received, open System Settings > Privacy & Security,
+   scroll to Security, and click Open Anyway next to the blocked app.
+   Confirm in the prompt. Starting the app in step 2 makes the option
+   appear. This is a one-time exception for this app on this Mac.
+4. Click Set Up Engine if prompted. If the app finds a working local
+   engine, you can start converting immediately.
+
+This build has not been notarized. If Open Anyway is
+unavailable on a work or school Mac, contact its administrator.
+Apple’s instructions: https://support.apple.com/en-us/102445
+
+CONVERT A VOCAL
+
+1. Drop a dry WAV and a trusted RVC inference .pth file onto the console.
+   You can also choose each file or search Saved Voices. Use only models
+   and indexes from sources you trust and have permission to use.
+2. Add the matching .index if you have one. Save Voice stores the pair
+   in your Mac's voice library. Changing models clears the previous index.
+3. Start at 0 semitones with Extra High and 30% Index Blend. Adjust the
+   knobs by dragging vertically or typing a value. Double-click to reset.
+   If a voice sounds metallic, lower Index Blend or clear the index.
+4. Choose Convert to WAV and give the export a new name. It retains the
+   sample rate and length of the original and renders a mono vocal.
+5. Use Original and Converted to compare at the same position. Click the
+   waveform to seek. Show WAV reveals the latest export in Finder.
+
+LEVEL AND QUALITY
+
+Peak matches the highest sample across all input channels. The dBFS
+readouts show whole-file peaks. The needles follow the voice during
+playback. A peak match can still sound louder or quieter.
+
+Choose LUFS to match integrated loudness or RMS to match average energy.
+Very short or quiet files use RMS if LUFS can't be measured. The app
+limits gain to avoid sample clipping and reports any shortfall. Off
+skips level matching. Exports use 24-bit PCM or 32-bit float for quiet
+signals and high-precision sources.
+
+Extra High adds higher quality resampling, overlapping joins, consonant
+protection, gentle phrase dynamics and selective cleanup of hiss in
+pauses and excess high frequencies. Standard is a lighter option.
+The quality selector resets Index Blend to that mode's starting value.
+
+Use the top-right menu to switch finishes. Your selection is saved.
+Processing and the voice library stay on your Mac. No personal voices
+or recordings are included. This is a standalone Mac app.

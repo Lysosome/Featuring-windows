@@ -1,24 +1,21 @@
-FEATURING 1.2 — MAC FRIENDS BUILD
+FEATURING 1.2 — WINDOWS
 
-Requires an Apple Silicon Mac and macOS 14 or later.
+Requires 64-bit Windows 11. No graphics card is needed.
 First-time engine setup needs internet access and about 3 GB of free space.
 
 INSTALL AND OPEN
 
-1. Open the disk image and drag Featuring into Applications.
-2. In Applications, double-click Featuring.
-3. If macOS says “Apple cannot check it for malicious software” or
-   “the developer cannot be verified,” dismiss the alert. If you trust
-   the copy you received, open System Settings > Privacy & Security,
-   scroll to Security, and click Open Anyway next to the blocked app.
-   Confirm in the prompt. Starting the app in step 2 makes the option
-   appear. This is a one-time exception for this app on this Mac.
-4. Click Set Up Engine if prompted. If the app finds a working local
-   engine, you can start converting immediately.
+1. Put the whole Featuring-Windows folder wherever you like. Keep
+   Featuring.exe beside its resources folder.
+2. Double-click Featuring.exe. The first launch can take 10 seconds or more.
+3. If Windows says “Windows protected your PC” and you trust the copy you
+   received, click More info, then Run anyway. Your antivirus may also
+   check the app the first time. This build is not signed.
+4. Click Set Up Engine if prompted, and leave the app open until it
+   finishes. This can take several minutes.
 
-This build has not been notarized. If Open Anyway is
-unavailable on a work or school Mac, contact its administrator.
-Apple’s instructions: https://support.apple.com/en-us/102445
+For a desktop shortcut, right-click Featuring.exe and choose
+Show more options > Send to > Desktop (create shortcut).
 
 CONVERT A VOCAL
 
@@ -26,19 +23,37 @@ CONVERT A VOCAL
    You can also choose each file or search Saved Voices. Use only models
    and indexes from sources you trust and have permission to use.
 2. Add the matching .index if you have one. Save Voice stores the pair
-   in your Mac's voice library. Changing models clears the previous index.
+   in your voice library. Changing models clears the previous index.
 3. Start at 0 semitones with Extra High and 30% Index Blend. Adjust the
    knobs by dragging vertically or typing a value. Double-click to reset.
    If a voice sounds metallic, lower Index Blend or clear the index.
 4. Choose Convert to WAV and give the export a new name. It retains the
    sample rate and length of the original and renders a mono vocal.
+   Click Cancel to stop a conversion.
 5. Use Original and Converted to compare at the same position. Click the
-   waveform to seek. Show WAV reveals the latest export in Finder.
+   waveform to seek and press Space to play or pause. Show WAV reveals
+   the latest export in File Explorer.
+
+Conversion runs on the processor and usually takes longer than the vocal
+itself. On a 4-core laptop from 2020, a 3:30 vocal took just under
+6 minutes.
+
+USE IT WITH CUBASE OR ANOTHER DAW
+
+Featuring is a standalone app, not a VST.
+
+1. Export the dry vocal from your DAW as a WAV, without reverb or delay.
+2. Convert it in Featuring. The save window opens in the same folder.
+3. Import the converted WAV at the same start position as the original.
+   Both have the same length, so they line up.
+
+If Featuring can't play audio while your DAW is open, the DAW may have
+taken over the audio device. Close its project or change its driver.
 
 LEVEL AND QUALITY
 
 Peak matches the highest sample across all input channels. The dBFS
-readouts show whole-file peaks. The needles follow the voice during
+readouts show whole-file peaks. The meters follow the voice during
 playback. A peak match can still sound louder or quieter.
 
 Choose LUFS to match integrated loudness or RMS to match average energy.
@@ -49,9 +64,22 @@ signals and high-precision sources.
 
 Extra High adds higher quality resampling, overlapping joins, consonant
 protection, gentle phrase dynamics and selective cleanup of hiss in
-pauses and excess high frequencies. Standard is a lighter option.
-The quality selector resets Index Blend to that mode's starting value.
+pauses and excess high frequencies. Standard skips these and is only
+slightly faster. The quality selector resets Index Blend to that mode's
+starting value.
 
 Use the top-right menu to switch finishes. Your selection is saved.
-Processing and the voice library stay on your Mac. No personal voices
-or recordings are included. This is a standalone Mac app.
+
+YOUR FILES
+
+Processing and the voice library stay on your PC. No personal voices or
+recordings are included. The engine, saved voices and settings are in:
+
+  %LOCALAPPDATA%\Featuring
+
+Paste that into the File Explorer address bar to open it. Saved voices
+are in the Voice Models folder. To remove Featuring, delete the app
+folder and this one. That also deletes your saved voices.
+
+If something goes wrong, look in app.log in that folder. For setup
+problems, look in setup.log inside its Applio Release folder.

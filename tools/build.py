@@ -119,7 +119,7 @@ def disk_image(app, archive):
         stage = Path(temp)
         run("ditto", "--noextattr", "--norsrc", app, stage / app.name)
         (stage / "Applications").symlink_to("/Applications")
-        shutil.copyfile(ROOT / "docs/Read Me - Start Here.txt", stage / "Read Me - Start Here.txt")
+        shutil.copyfile(ROOT / "docs/Read Me - Mac.txt", stage / "Read Me - Start Here.txt")
         notices = stage / "Third-Party"
         notices.mkdir()
         for item in (ROOT / "third-party").iterdir():
