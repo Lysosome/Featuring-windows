@@ -82,6 +82,19 @@ The first build fetches a pinned Applio commit and verifies the FFmpeg source ch
 | `bash tools/screenshots.sh` | Test the console and refresh all five screenshots on a Mac with a graphical session |
 | `python3 -m unittest discover -s tests -v` | Check input protection, settings and setup. The bundle test runs after a build. |
 
+### Windows
+
+Use 64-bit Windows 11 with Git and Python 3.12 or later. The app bundles its own Python 3.12 and FFmpeg 9.1. Conversion runs on the CPU.
+
+```sh
+python tools/build_windows.py
+build\Featuring-Windows\Featuring.exe
+```
+
+Click **Set Up Engine** on first launch. The engine, saved voices and settings live in `%LOCALAPPDATA%\Featuring`. Keep `Featuring.exe` beside its `resources` folder if you move it.
+
+[app.py](src/app.py) replaces the native host and [windows.js](src/windows.js) connects it to the same console. To check the window with your own files, run `tests/windows_console.py` with the bundled Python.
+
 ### Inside the app
 
 - [Native host](src/main.swift) handles files, the voice library, playback and the Python process.
